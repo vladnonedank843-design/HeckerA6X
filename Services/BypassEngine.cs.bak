@@ -1,0 +1,45 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Threading.Tasks;
+namespace HeckerA6.Services;
+public record ProgressEvent(double Percent, string Message);
+public class BypassEngine
+{
+    public event Action<ProgressEvent>? ProgressChanged;
+    private void Emit(double p, string m) => ProgressChanged?.Invoke(new(p, m));
+    public async Task RunAsync(DeviceInfo dev)
+    {
+        Emit(5, "Checking chatploit...");
+        var script = "/home/vladislav/A5A6Bypasser-Linux/chatploit/run_chatploit.py";
+        if (!File.Exists(script)) throw new FileNotFoundException("chatploit not found: " + script);
+        Emit(10, "Waiting for device (Normal mode, Wi-Fi connected)...");
+        await WaitForDevice(60000);
+        Emit(20, "Running chatploit exploit...");
+        await RunPython(script);
+        Emit(100, "Bypass complete. Device should activate via Wi-Fi.");
+    }
+    private static async Task WaitForDevice(int timeoutMs)
+    {
+        var end = Environment.TickCount + timeoutMs;
+        while (Environment.TickCount < end)
+        {
+            var p = Process.Start(new ProcessStartInfo { FileName = "idevice_id", Arguments = "-l", UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true })!;
+            var o = await p.StandardOutput.ReadToEndAsync();
+            await p.WaitForExitAsync();
+            if (!string.IsNullOrWhiteSpace(o)) return;
+            await Task.Delay(2000);
+        }
+        throw new TimeoutException("Device not found in Normal mode");
+    }
+    private static async Task RunPython(string script)
+    {
+        var psi = new ProcessStartInfo { FileName = "python3", Arguments = "\"" + script + "\"", UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+        psi.Environment["PYTHONPATH"] = "/home/vladislav/.local/lib/python3.12/site-packages";
+        using var p = Process.Start(psi)!;
+        var tOut = Task.Run(async () => { string? l; while ((l = await p.StandardOutput.ReadLineAsync()) != null) if (!string.IsNullOrWhiteSpace(l)) Console.WriteLine(l); });
+        var tErr = Task.Run(async () => { string? l; while ((l = await p.StandardError.ReadLineAsync()) != null) if (!string.IsNullOrWhiteSpace(l)) Console.Error.WriteLine(l); });
+        await Task.WhenAll(tOut, tErr, p.WaitForExitAsync());
+        if (p.ExitCode != 0) throw new Exception("chatploit exited with code " + p.ExitCode);
+    }
+}

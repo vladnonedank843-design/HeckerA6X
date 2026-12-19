@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "dgSpecHash": "QjNAKqPL8hg=",
+  "success": true,
+  "projectFilePath": "C:\\HeckerA6\\HeckerA6.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Vladislav\\.nuget\\packages\\spectre.console\\0.49.1\\spectre.console.0.49.1.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\ssh.net\\2024.0.0\\ssh.net.2024.0.0.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.29\\microsoft.netcore.app.ref.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\8.0.29\\microsoft.netcore.app.runtime.win-x64.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.29\\microsoft.windowsdesktop.app.ref.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\8.0.29\\microsoft.windowsdesktop.app.runtime.win-x64.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.29\\microsoft.aspnetcore.app.ref.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\8.0.29\\microsoft.aspnetcore.app.runtime.win-x64.8.0.29.nupkg.sha512",
+    "C:\\Users\\Vladislav\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.29\\microsoft.netcore.app.host.win-x64.8.0.29.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "У пакета \"SSH.NET\" 2024.0.0 есть известная уязвимость https://github.com/advisories/GHSA-mggc-4xg6-vcxf (уровень серьезности: высокий уровень)",
+      "projectPath": "C:\\HeckerA6\\HeckerA6.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\HeckerA6\\HeckerA6.csproj",
+      "libraryId": "SSH.NET",
+      "targetGraphs": [
+        "net8.0",
+        "net8.0/win-x64"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "У пакета \"SSH.NET\" 2024.0.0 есть известная уязвимость https://github.com/advisories/GHSA-q939-rpr3-3284 (уровень серьезности: высокий уровень)",
+      "projectPath": "C:\\HeckerA6\\HeckerA6.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\HeckerA6\\HeckerA6.csproj",
+      "libraryId": "SSH.NET",
+      "targetGraphs": [
+        "net8.0",
+        "net8.0/win-x64"
+      ]
+    }
+  ]
+}
